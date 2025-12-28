@@ -7,8 +7,11 @@ import com.example.mockito_app.content.modules.exam.domain.repository.impl.ExamR
 import com.example.mockito_app.content.modules.question.domain.repository.QuestionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -16,23 +19,20 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 class ExamServiceImplTest {
 
+    @Mock
     ExamRepository examRepository;
-    ExamService examService;
+    @Mock
     QuestionRepository questionRepository;
-
-    @BeforeEach
-    void setUp() {
-        examRepository = mock(ExamRepositoryImpl.class);
-        examService = new ExamServiceImpl(examRepository, questionRepository);
-    }
+    @InjectMocks
+    ExamService examService;
 
   @Test
   void getExamByName() {
-      List<Exam> examList = Arrays.asList(new Exam(5L, "Mats", Collections.emptyList()),new Exam(6L, "Lenguage", Collections.emptyList()),new Exam(7L, "History", Collections.emptyList()));;
 
-      when(examRepository.findAll()).thenReturn(examList);
+      when(examRepository.findAll()).thenReturn(Datos.exams);
       Optional<Exam> exam = examService.getExamByName("Mats");
 
       assertTrue(exam.isPresent());
@@ -48,6 +48,36 @@ class ExamServiceImplTest {
         Optional<Exam> exam = examService.getExamByName("Mats");
 
         assertFalse(exam.isPresent());
+    }
+
+    @Test
+    void QuestionsExamTest() {
+        when(examRepository.findAll()).thenReturn(Datos.exams);
+        when(questionRepository.findQuestionsByExamId(anyLong())).thenReturn(Datos.questions);
+        Exam exam = examService.findExamByNameWithQuestions("Historia");
+        assertEquals(5, exam.getQuestions().size());
+        assertTrue(exam.getQuestions().contains("Integrales"));
+    }
+
+    @Test
+    void QuestionsExamVerifyTest() {
+        when(examRepository.findAll()).thenReturn(Datos.exams);
+        when(questionRepository.findQuestionsByExamId(anyLong())).thenReturn(Datos.questions);
+        Exam exam = examService.findExamByNameWithQuestions("Historia");
+        assertEquals(5, exam.getQuestions().size());
+        assertTrue(exam.getQuestions().contains("Integrales"));
+        verify(examRepository).findAll();
+        verify(questionRepository).findQuestionsByExamId(anyLong());
+    }
+
+    @Test
+    void EmptyExamVerifyTest() {
+        when(examRepository.findAll()).thenReturn(Collections.emptyList());
+        when(questionRepository.findQuestionsByExamId(anyLong())).thenReturn(Datos.questions);
+        Exam exam = examService.findExamByNameWithQuestions("Historia");
+        assertNull(exam);
+        verify(examRepository).findAll();
+        verify(questionRepository).findQuestionsByExamId(5L);
     }
 
 }

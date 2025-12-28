@@ -28,10 +28,16 @@ public class ExamServiceImpl implements ExamService {
         Exam exam = null;
         if(optionalExam.isPresent()) {
             exam = optionalExam.get();
-            List<String> questions = questionRepository.findQuestionsByExamId(exam.getId());
-            exam.setQuestions(questions);
+            //ist<String> questions = questionRepository.findQuestionsByExamId(exam.getId());
+            //exam.setQuestions(questions);
         }
         return exam;
+    }
+
+    @Override
+    public Exam save(Exam exam) {
+        if(!exam.getName().isEmpty()) questionRepository.saveQuestion(exam.getQuestions());
+        return examRepository.saveExam(exam);
     }
 
 }

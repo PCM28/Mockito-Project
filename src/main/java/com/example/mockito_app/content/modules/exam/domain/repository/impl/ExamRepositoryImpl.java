@@ -8,6 +8,11 @@ import java.util.List;
 
 public class ExamRepositoryImpl implements ExamRepository {
   @Override
+  public Exam saveExam(Exam exam) {
+    return null;
+  }
+
+  @Override
   public List<Exam> findAll() {
     return Collections.emptyList();
   }

@@ -8,4 +8,5 @@ import java.util.Optional;
 public interface ExamService {
     Optional<Exam> getExamByName(String name);
     Exam findExamByNameWithQuestions(String name);
+    Exam save(Exam exam);
 }
