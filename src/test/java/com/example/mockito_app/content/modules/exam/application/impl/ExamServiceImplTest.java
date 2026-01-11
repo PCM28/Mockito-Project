@@ -80,4 +80,19 @@ class ExamServiceImplTest {
         verify(questionRepository).findQuestionsByExamId(5L);
     }
 
+    @Test
+    void saveExamTest() {
+      Exam newExam = Datos.exam;
+      newExam.setQuestions(Datos.questions);
+
+      when(examRepository.saveExam(any(Exam.class))).thenReturn(Datos.exam);
+      Exam exam = examService.save(newExam);
+      assertNotNull(exam.getId());
+      assertEquals(8L, exam.getId());
+      assertSame("Física", exam.getName());
+
+      verify(examRepository).saveExam(any(Exam.class));
+      verify(questionRepository).saveQuestion(anyList());
+    }
+
 }

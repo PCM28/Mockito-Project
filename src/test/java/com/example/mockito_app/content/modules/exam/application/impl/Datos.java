@@ -14,4 +14,5 @@ public class Datos {
             new Exam(7L, "Historia", Collections.emptyList())
             );
     public final static List<String> questions = Arrays.asList("aritmética", "integrales", "derivadas", "trigonometría", "geometría");
+    public final static Exam exam = new Exam(8L, "Física", questions);
 }

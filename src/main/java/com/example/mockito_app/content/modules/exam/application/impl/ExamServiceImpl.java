@@ -7,7 +7,6 @@ import com.example.mockito_app.content.modules.question.domain.repository.Questi
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
